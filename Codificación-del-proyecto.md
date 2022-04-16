@@ -1,8 +1,8 @@
 # ¿Encriptador?
-Si bien el sprint 1 se titula "Construye un encriptador de texto con javascript", realmente el proyecto no es un encriptador.
-El sprint 1 realmente esbosa un codificador/decodificador.
+Si bien el sprint 1 se titula "Construye un encriptador de texto con javascript", realmente el proyecto no es un encriptador.Sino, un codificador/decodificador.
 
-El conjunto de reglas para está codificación viene dado por:
+El conjunto de reglas para esta codificación son:
+
   -  `'e'` => `'enter'`
   -  `'i'` => `'imes'`
   -  `'a'` => `'ai'`
@@ -10,11 +10,11 @@ El conjunto de reglas para está codificación viene dado por:
   -  `'u'` => `'ufat'`
 
 # Codificador
-Primera observación: todas las reglas de la codificación tienen una longitud igual a 1, es decir <code>MAX(|R<small>i</small>|) = 1</code>, por lo tanto nuestro codificador necesita analizar a lo sumo un caracter para saber qué regla debe aplicar.
+Primera observación: todas las reglas de la codificación tienen una longitud igual a 1, es decir <code>MAX(|R<small>i</small>|) = 1</code>, por lo tanto, nuestro codificador necesita analizar a lo sumo un caracter para saber qué regla debe aplicar.
 
-Sgunda observación: no es difícil demostrar que para una cadena <code>S = S<small>0</small>, S<small>1</small>, S<small>2</small>, ..., S<small>n-1</small></code>, su codificación es la cadena<code>S' = Cod(S<small>0</small>), Cod(S<small>1</small>), Cod(S<small>2</small>), ..., Cod(S<small>n-1</small>)</code> En otras palabras, la codificación de una cadena viene dada por la codificación individual de sus caracteres.
+Segunda observación: no es difícil demostrar que para una cadena <code>S = S<small>0</small>, S<small>1</small>, S<small>2</small>, ..., S<small>n-1</small></code>, su codificación es la cadena<code>S' = Cod(S<small>0</small>), Cod(S<small>1</small>), Cod(S<small>2</small>), ..., Cod(S<small>n-1</small>)</code> En otras palabras, la codificación de una cadena viene dada por la codificación individual de sus caracteres.
 
-Entonces, el algoritmo para codificar una cadena _S_ viene dado por:
+Entonces, un algoritmo para codificar una cadena _S_ es:
 
 <ol>
 <li>hacer que <em>R</em> sea el resultado de codificar la cadena <em>S</em></li>
@@ -55,6 +55,8 @@ Donde la función `Cod(x)` viene definida como:
   <td>caso contrario</td>
 </tr>
 </table>
+<hr />
+En javascript:
 
 ```js
 function Cod(x) {
