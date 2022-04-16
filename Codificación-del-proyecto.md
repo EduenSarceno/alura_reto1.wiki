@@ -17,15 +17,15 @@ Segunda observación: no es difícil demostrar que para una cadena <code>S = S<s
 Entonces, un algoritmo para codificar una cadena _S_ es:
 
 <ol>
-<li>hacer que <em>R</em> sea el resultado de codificar la cadena <em>S</em></li>
-<li>hacer que <em>R</em> sea inicialmente la cadena vacía <code>''</code></li>
-<li>para cada caracter <em>C</em> de <em>S</em> hacer: 
+<li>Hacer que <em>R</em> sea el resultado de codificar la cadena <em>S</em></li>
+<li>Hacer que <em>R</em> sea inicialmente la cadena vacía <code>''</code></li>
+<li>Para cada caracter <em>C</em> de <em>S</em> hacer: 
   <ul>
-  <li>a. concatenar <em>R</em> con el resultado de <code>Cod(C)</code></li>
-  <li>b. hacer que <em>R</em> sea el resultado de la concatenación anterior</li>
+  <li>a. Concatenar <em>R</em> con el resultado de <code>Cod(C)</code></li>
+  <li>b. Hacer que <em>R</em> sea el resultado de la concatenación anterior</li>
   </ul>
 </li>
-<li>devolver <em>R</em> como resultado</li>
+<li>Devolver <em>R</em> como resultado</li>
 </ol>
 
 Donde la función `Cod(x)` viene definida como:
@@ -56,7 +56,6 @@ Donde la función `Cod(x)` viene definida como:
 </tr>
 </table>
 <hr />
-En javascript:
 
 ```js
 function Cod(x) {
@@ -85,4 +84,70 @@ function codificar(s) {
 }
 ```
 
+# Decodificador
+Primera observación: notemos que las reglas reemplazan únicamente vocales, y el reemplazo inicia con el mismo caracter reemplazado, por ejemplo, la regla `'o' => 'ober'` indica que `'o'` se debe reemplazar por `'ober'`, no obstante, `'ober'` inicia con `'o'` (esto es invariante en todas las reglas).
 
+Segunda observación: podemos revertir una regla simplemente observando el carácter inicial de la regla, y el carácter final de la regla (por validación). La observación anterior se puede resumir en la siguiente tabla
+
+| Regla   | CI | CF | L |
+| ------  |----|----|---|
+| 'enter' | e  | r  | 5 |
+| 'imes'  | i  | s  | 4 |
+| 'ai'    | a  | i  | 2 |
+| 'ober'  | o  | r  | 4 |
+| 'ufat'  | u  | t  | 4 |
+
+Donde: _regla_ es la regla aplicada, _CI_ el caracter inicial, _CF_ el caracter final, _L_ la longitud de la regla
+
+Por lo tanto, un algoritmo para decodificar una cadena `S'` es el siguiente:
+<ol>
+<li>hacer que <em>R</em> sea el resultado de descodificar la cadena <em>S'</em></li>
+<li>hacer que <em>R</em> sea inicialmente la cadena vacía <code>''</code></li>
+<li>para cada caracter <code>Cj</code> de <em>S'</em> hacer 
+<ul>
+  <li>a. si <code>Cj</code> coincide con algún <code>CI</code> de la tabla anterior entonces:
+  <ul>
+     <li>i. Para <code>Cj</code> interpretar <code>CI</code>, <code>CF</code> y <code>L</code> como en la tabla anterior</li>
+     <li>ii. Verificar que el caracter <code>S'(j + L - 1) = CF</code> sino devolver un error</li>
+     <li>iii. Hacer que <em>R</em> sea el resultado de concatenar <em>R</em>  con <code>CI</code></li>
+     <li>iv. Saltarse <code>L</code> caracteres de <em>S'</em></li>      
+  </ul>
+  </li>
+  <li> b. Sino:
+  <ul> 
+     <li>i. Hacer que <em>R</em> sea el resultado de concatenar <em>R</em> con <code>Cj</code></li>
+  <ul>       
+  </li>
+</ul>
+</li>
+<li>Devolver <em>R</em> como resultado</li>
+</ol>
+<hr />
+
+```js
+function decodificar(s) {
+  var r = ''
+  for (var j = 0; j < s.length;) {
+    switch(s[j]) {
+      case 'e': if (s[j + 4] === 'r')
+        r += s[j]; j += 5
+        break
+      case 'i': if (s[j + 3] === 's')
+        r += s[j]; j += 4
+        break
+      case 'a': if (s[j + 1] === 'i')
+        r += s[j]; j += 2
+        break
+      case 'o': if (s[j + 3] === 'r')
+        r += s[j]; j += 4
+        break
+      case 'u': if (s[j + 3] === 't')
+        r += s[j]; j += 4
+        break
+      default:
+        r += s[j++]
+    }
+  }
+  return r
+}
+```
