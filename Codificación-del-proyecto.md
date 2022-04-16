@@ -60,27 +60,21 @@ Donde la función `Cod(x)` viene definida como:
 ```js
 function Cod(x) {
   switch(x) {
-  case 'e':
-    return 'enter';
-  case 'i':
-    return 'imes';
-  case 'a':
-    return 'ai';
-  case 'o':
-    return 'ober';
-  case 'u':
-    return 'ufat';
-  default:
-    return x
+  case 'e': return 'enter';
+  case 'i': return 'imes';
+  case 'a': return 'ai';
+  case 'o': return 'ober';
+  case 'u': return 'ufat';
+  default : return x;
   }
 }
 
 function codificar(s) {
-  var r = ''
+  var r = '';
   for (const c of s) {
-      r += Cod(c)
+      r += Cod(c);
   }
-  return r
+  return r;
 }
 ```
 
@@ -125,29 +119,39 @@ Por lo tanto, un algoritmo para decodificar una cadena `S'` es el siguiente:
 <hr />
 
 ```js
+function error() {
+  throw new SyntaxError('codificación inválida')
+}
+
 function decodificar(s) {
-  var r = ''
+  var r = '';
   for (var j = 0; j < s.length;) {
     switch(s[j]) {
-      case 'e': if (s[j + 4] === 'r')
-        r += s[j]; j += 5
+      case 'e': 
+        if (s[j + 4] === 'r') { r += s[j]; j += 5; }
+        else { error(); }
         break
-      case 'i': if (s[j + 3] === 's')
-        r += s[j]; j += 4
-        break
-      case 'a': if (s[j + 1] === 'i')
-        r += s[j]; j += 2
-        break
-      case 'o': if (s[j + 3] === 'r')
-        r += s[j]; j += 4
-        break
-      case 'u': if (s[j + 3] === 't')
-        r += s[j]; j += 4
-        break
+      case 'i': 
+        if (s[j + 3] === 's') { r += s[j]; j += 4; }
+        else { error(); }
+        break;
+      case 'a': 
+        if (s[j + 1] === 'i') { r += s[j]; j += 2; }
+        else { error();}
+        break;
+      case 'o': 
+        if (s[j + 3] === 'r') { r += s[j]; j += 4; }
+        else { error(); }
+        break;
+      case 'u': 
+        if (s[j + 3] === 't') { r += s[j]; j += 4; }
+        else { error(); }
+        break;
       default:
-        r += s[j++]
+        r += s[j++];
     }
   }
-  return r
+  return r;
 }
+
 ```
