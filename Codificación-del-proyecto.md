@@ -127,28 +127,28 @@ function decodificar(s) {
   var r = '';
   for (var j = 0; j < s.length;) {
     switch(s[j]) {
-      case 'e': 
-        if (s[j + 4] === 'r') { r += s[j]; j += 5; }
-        else { error(); }
-        break
-      case 'i': 
-        if (s[j + 3] === 's') { r += s[j]; j += 4; }
-        else { error(); }
-        break;
-      case 'a': 
-        if (s[j + 1] === 'i') { r += s[j]; j += 2; }
-        else { error();}
-        break;
-      case 'o': 
-        if (s[j + 3] === 'r') { r += s[j]; j += 4; }
-        else { error(); }
-        break;
-      case 'u': 
-        if (s[j + 3] === 't') { r += s[j]; j += 4; }
-        else { error(); }
-        break;
-      default:
-        r += s[j++];
+    case 'e': 
+      if (s[j + 4] === 'r') { r += s[j]; j += 5; }
+      else { error(); }
+      break
+    case 'i': 
+      if (s[j + 3] === 's') { r += s[j]; j += 4; }
+      else { error(); }
+      break;
+    case 'a': 
+      if (s[j + 1] === 'i') { r += s[j]; j += 2; }
+      else { error();}
+      break;
+    case 'o': 
+      if (s[j + 3] === 'r') { r += s[j]; j += 4; }
+      else { error(); }
+      break;
+    case 'u': 
+      if (s[j + 3] === 't') { r += s[j]; j += 4; }
+      else { error(); }
+      break;
+    default:
+      r += s[j++];
     }
   }
   return r;
