@@ -27,7 +27,7 @@ Entonces, un algoritmo para codificar una cadena _S_ es:
 <li>Devolver <em>R</em> como resultado</li>
 </ol>
 
-Donde la función `Cod(x)` viene definida como:
+Donde la función _Cod(x)_ viene definida como:
 <table>
 <tr>  
   <td><code>'enter'</code></td>
@@ -92,7 +92,7 @@ Segunda observación: podemos revertir una regla simplemente observando el cará
 
 Donde: _regla_ es la regla aplicada, _CI_ el caracter inicial, _CF_ el caracter final, _L_ la longitud de la regla
 
-Por lo tanto, un algoritmo para decodificar una cadena `S'` es el siguiente:
+Por lo tanto, un algoritmo para decodificar una cadena _S'_ es el siguiente:
 <ol>
 <li>Hacer que <em>R</em> sea el resultado de decodificar la cadena <em>S'</em></li>
 <li>Hacer que <em>R</em> sea inicialmente la cadena vacía <code>''</code></li>
@@ -102,8 +102,8 @@ Por lo tanto, un algoritmo para decodificar una cadena `S'` es el siguiente:
   <ul>
      <li>i. Para <em>Cj</em> interpretar <em>CI</em>, <em>CF</em> y <em>L</em> como en la tabla anterior</li>
      <li>ii. Verificar que el caracter <em>S'(j + L - 1)</em> sea igual al caracter <em>CF</em> sino devolver un error</li>
-     <li>iii. Hacer que <em>R</em> sea el resultado de concatenar <em>R</em> con <code>CI</code></li>
-     <li>iv. Saltarse <code>L</code> caracteres de <em>S'</em></li>      
+     <li>iii. Hacer que <em>R</em> sea el resultado de concatenar <em>R</em> con <em>CI</em></li>
+     <li>iv. Saltarse <em>L</em> caracteres de <em>S'</em></li>      
   </ul>
   </li>
   <li> b. Sino:
