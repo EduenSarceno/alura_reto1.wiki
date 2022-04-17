@@ -21,8 +21,7 @@ Entonces, un algoritmo para codificar una cadena _S_ es:
 <li>Hacer que <em>R</em> sea inicialmente la cadena vacía <code>''</code></li>
 <li>Para cada caracter <em>C</em> de <em>S</em> hacer: 
   <ul>
-  <li>a. Concatenar <em>R</em> con el resultado de <code>Cod(C)</code></li>
-  <li>b. Hacer que <em>R</em> sea el resultado de la concatenación anterior</li>
+  <li>a. Hacer que <em>R</em> sea el resultado de concatenar <em>R</em> con <em>Cod(C)</em></li>
   </ul>
 </li>
 <li>Devolver <em>R</em> como resultado</li>
@@ -95,15 +94,15 @@ Donde: _regla_ es la regla aplicada, _CI_ el caracter inicial, _CF_ el caracter 
 
 Por lo tanto, un algoritmo para decodificar una cadena `S'` es el siguiente:
 <ol>
-<li>hacer que <em>R</em> sea el resultado de descodificar la cadena <em>S'</em></li>
-<li>hacer que <em>R</em> sea inicialmente la cadena vacía <code>''</code></li>
-<li>para cada caracter <code>Cj</code> de <em>S'</em> hacer 
+<li>Hacer que <em>R</em> sea el resultado de decodificar la cadena <em>S'</em></li>
+<li>Hacer que <em>R</em> sea inicialmente la cadena vacía <code>''</code></li>
+<li>Para cada caracter <code>Cj</code> de <em>S'</em> hacer 
 <ul>
-  <li>a. si <code>Cj</code> coincide con algún <code>CI</code> de la tabla anterior entonces:
+  <li>a. Si <code>Cj</code> coincide con algún <em>CI</em> de la tabla anterior entonces:
   <ul>
-     <li>i. Para <code>Cj</code> interpretar <code>CI</code>, <code>CF</code> y <code>L</code> como en la tabla anterior</li>
-     <li>ii. Verificar que el caracter <code>S'(j + L - 1) = CF</code> sino devolver un error</li>
-     <li>iii. Hacer que <em>R</em> sea el resultado de concatenar <em>R</em>  con <code>CI</code></li>
+     <li>i. Para <em>Cj</em> interpretar <em>CI</em>, <em>CF</em> y <em>L</em> como en la tabla anterior</li>
+     <li>ii. Verificar que el caracter <em>S'(j + L - 1)</em> sea igual al caracter <em>CF</em> sino devolver un error</li>
+     <li>iii. Hacer que <em>R</em> sea el resultado de concatenar <em>R</em> con <code>CI</code></li>
      <li>iv. Saltarse <code>L</code> caracteres de <em>S'</em></li>      
   </ul>
   </li>
@@ -119,33 +118,29 @@ Por lo tanto, un algoritmo para decodificar una cadena `S'` es el siguiente:
 <hr />
 
 ```js
-function error() {
-  throw new SyntaxError('codificación inválida')
-}
-
 function decodificar(s) {
   var r = '';
   for (var j = 0; j < s.length;) {
     switch(s[j]) {
     case 'e': 
       if (s[j + 4] === 'r') { r += s[j]; j += 5; }
-      else { error(); }
-      break
+      else { return false; }
+      break;
     case 'i': 
       if (s[j + 3] === 's') { r += s[j]; j += 4; }
-      else { error(); }
+      else { return false; }
       break;
     case 'a': 
       if (s[j + 1] === 'i') { r += s[j]; j += 2; }
-      else { error();}
+      else { return false; }
       break;
     case 'o': 
       if (s[j + 3] === 'r') { r += s[j]; j += 4; }
-      else { error(); }
+      else { return false; }
       break;
     case 'u': 
       if (s[j + 3] === 't') { r += s[j]; j += 4; }
-      else { error(); }
+      else { return false; }
       break;
     default:
       r += s[j++];
