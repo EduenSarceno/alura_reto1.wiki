@@ -81,7 +81,7 @@ function codificar(s) {
 
 ## Ejemplo 1: codificar la cadena _S_ = 'hola a todos'
 
-Los pasos aplicados se pueden resumir en la siguiente tabla. Donde: _i_ es el paso actual, _R_ el resultado de la codificación, _C_ el caracter que se está analizando, _S'_ lo que queda por analizar de la cadena
+Los pasos aplicados se pueden resumir en la siguiente tabla. Donde: _i_ es el paso actual, _R_ el resultado de la codificación, _C_ el caracter que se consumió de la entrada, _S'_ lo que queda por analizar de la cadena
 
 |_i_|_R_|_C_|Regla aplicada|_S'_|
 |---|---|---|--------------|----|
@@ -103,7 +103,7 @@ Por lo tanto la codificación de _S_ = `'hola a todos'` es la cadena _S'_ = `'ho
 
 ## Ejemplo 2: codificar la cadena _S_ = 'programar es lo maximo'
 
-Los pasos aplicados se pueden resumir en la siguiente tabla. Donde: _i_ es el paso actual, _R_ el resultado de la codificación, _C_ el caracter que se está analizando, _S'_ lo que queda por analizar de la cadena
+Los pasos aplicados se pueden resumir en la siguiente tabla. Donde: _i_ es el paso actual, _R_ el resultado de la codificación, _C_ el caracter que se consumió de la cadena, _S'_ lo que queda por analizar de la cadena
 
 |_i_|_R_|_C_|Regla aplicada|_S'_|
 |---|---|---|--------------|----|
