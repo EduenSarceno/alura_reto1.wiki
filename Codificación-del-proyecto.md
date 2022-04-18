@@ -56,6 +56,29 @@ Donde la función _Cod(x)_ viene definida como:
 </table>
 <hr />
 
+## Ejemplo1: codificar la cadena _S_ = _'hola mundo'_
+
+Los pasos aplicados se pueden resumir en la siguiente tabla. Donde: _i_ es el paso actual, _R_ el resultado de la codificación, _C_ el caracter reemplazado, _S'_ lo que queda por analizar de la cadena
+
+|_i_ | _R_                      | _C_ | Regla aplicada     |     _S'_      |
+|----|--------------------------|-----|--------------------|---------------|
+|    |`''`                      |     |                    | `'hola mundo'`|
+| 0  |`'h'`                     |`'h'`|                    | `'ola mundo'` |
+| 1  | `'hober'`                |`'o'`| `'o'` =>  `'ober'` | `'la mundo'`  |
+| 2  | `'hoberl'`               |`'l'`|                    | `'a mundo'`   |
+| 3  | `'hoberlai'`             |`'a'`| `'a'` =>  `'ai'`   | `' mundo'`    |           
+| 4  | `'hoberlai '`            |`' '`|                    | `'mundo'`     |           
+| 5  | `'hoberlai m'`           |`'m'`|                    | `'undo'`      |           
+| 6  | `'hoberlai mufat'`       |`'u'`| `'u'` =>  `'ufat'` | `'ndo'`       |           
+| 7  | `'hoberlai mufatn'`      |`'n'`|                    | `'do'`        |           
+| 8  | `'hoberlai mufatnd'`     |`'d'`|                    | `'o' `        |           
+| 9  | `'hoberlai mufatndober'` |`'o'`| `'o'` =>  `'ober'` | `'' `         |
+
+Por lo tanto la codificación de _S_ = `'hola mundo'` es la cadena _S'_ = `'hoberlai mufatndober'` 
+
+
+## Código
+
 ```js
 function Cod(x) {
   switch(x) {
@@ -80,7 +103,7 @@ function codificar(s) {
 # Decodificador
 Primera observación: notemos que las reglas reemplazan únicamente vocales, y el reemplazo inicia con el mismo caracter reemplazado, por ejemplo, la regla `'o' => 'ober'` indica que `'o'` se debe reemplazar por `'ober'`, no obstante, `'ober'` inicia con `'o'` (esto es invariante en todas las reglas).
 
-Segunda observación: podemos revertir una regla simplemente observando el carácter inicial de la regla, y el carácter final de la regla (por validación). La observación anterior se puede resumir en la siguiente tabla
+Segunda observación: podemos revertir una regla simplemente observando el carácter inicial de la regla, y el carácter final de la regla (por validación). La observación anterior se puede resumir en la siguiente tabla, donde: _regla_ es la regla aplicada, _CI_ el caracter inicial, _CF_ el caracter final, _L_ la longitud de la regla
 
 | Regla   | CI | CF | L |
 | ------  |----|----|---|
@@ -90,7 +113,6 @@ Segunda observación: podemos revertir una regla simplemente observando el cará
 | 'ober'  | o  | r  | 4 |
 | 'ufat'  | u  | t  | 4 |
 
-Donde: _regla_ es la regla aplicada, _CI_ el caracter inicial, _CF_ el caracter final, _L_ la longitud de la regla
 
 Por lo tanto, un algoritmo para decodificar una cadena _S'_ es el siguiente:
 <ol>
@@ -116,6 +138,7 @@ Por lo tanto, un algoritmo para decodificar una cadena _S'_ es el siguiente:
 <li>Devolver <em>R</em> como resultado</li>
 </ol>
 <hr />
+
 
 ```js
 function decodificar(s) {
