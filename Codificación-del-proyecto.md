@@ -81,9 +81,9 @@ function codificar(s) {
 
 ## Ejemplo 1: codificar la cadena _S_ = 'hola a todos'
 
-Los pasos aplicados se pueden resumir en la siguiente tabla. Donde: _i_ es el paso actual, _R_ el resultado de la codificación, _C_ el caracter que se consumió, _S'_ lo que queda por consumir de la cadena
+Los pasos aplicados se pueden resumir en la siguiente tabla. Donde: _n_ es el paso actual, _R_ el resultado de la codificación, _C_ el caracter que se consumió, _S'_ lo que queda por consumir de la cadena
 
-|_i_|_R_|_C_|Regla aplicada|_S'_|
+|_n_|_R_|_C_|Regla aplicada|_S'_|
 |---|---|---|--------------|----|
 ||`''`|||`'hola a todos'`|
 |0|`'h'`|`'h'`||`'ola a todos'`|
@@ -103,7 +103,7 @@ Por lo tanto la codificación de _S_ = `'hola a todos'` es la cadena _S'_ = `'ho
 
 ## Ejemplo 2: codificar la cadena _S_ = 'programar es lo maximo'
 
-Los pasos aplicados se pueden resumir en la siguiente tabla. Donde: _i_ es el paso actual, _R_ el resultado de la codificación, _C_ el caracter que se consumió, _S'_ lo que queda por consumir de la cadena
+Los pasos aplicados se pueden resumir en la siguiente tabla. Donde: _n_ es el paso actual, _R_ el resultado de la codificación, _C_ el caracter que se consumió, _S'_ lo que queda por consumir de la cadena
 
 |_i_|_R_|_C_|Regla aplicada|_S'_|
 |---|---|---|--------------|----|
@@ -208,51 +208,52 @@ function decodificar(s) {
 ```
 
 ## Ejemplo 1: decodificar la cadena _S_ = _'menternsaijenter sentercrentertober'_
-Los pasos necesarios se pueden resumir en la siguiente tabla, donde: _i_ es el paso actual, _j_ la posición que se está analizando, _Cj_ el caracter en la posición _j_, _n_ la cantidad de caracteres que se deben consumir, _S'_ los caracteres que aún quedan por consumir. 
+Los pasos necesarios se pueden resumir en la siguiente tabla, donde: _n_ es el paso actual, _R_ el resultado de la decodificación,  _j_ la posición donde se consumió, _L_ la cantidad de caracteres consumidos, _S'_ los caracteres que aún quedan por consumir. 
 
-|i| R      |j|Cj|n| Regla a invertir  | S'          |
-|-|--------|-|--|-|------------------|-------------|
+|n|R|j|L|Consumido|Regla invertida|S'|
+|-|-|-|-|---------|---------------|--|
 ||`''`|||||`'menternsaijenter sentercrentertober'`|
-|0|`'m'`|0|`'m'`|1||`'enternsaijenter sentercrentertober'`|
-|1|`'me'`|1|`'e'`|5|'e' => 'enter'|`'nsaijenter sentercrentertober'`|
-|2|`'men'`|6|`'n'`|1||`'saijenter sentercrentertober'`|
-|3|`'mens'`|7|`'s'`|1||`'aijenter sentercrentertober'`|
-|4|`'mensa'`|8|`'a'`|2|'a' => 'ai'|`'jenter sentercrentertober'`|
-|5|`'mensaj'`|10|`'j'`|1||`'enter sentercrentertober'`|
-|6|`'mensaje'`|11|`'e'`|5|'e' => 'enter'|`' sentercrentertober'`|
-|7|`'mensaje '`|16|`' '`|1||`'sentercrentertober'`|
-|8|`'mensaje s'`|17|`'s'`|1||`'entercrentertober'`|
-|9|`'mensaje se'`|18|`'e'`|5|'e' => 'enter'|`'crentertober'`|
-|10|`'mensaje sec'`|23|`'c'`|1||`'rentertober'`|
-|11|`'mensaje secr'`|24|`'r'`|1||`'entertober'`|
-|12|`'mensaje secre'`|25|`'e'`|5|'e' => 'enter'|`'tober'`|
-|13|`'mensaje secret'`|30|`'t'`|1||`'ober'`|
-|14|`'mensaje secreto'`|31|`'o'`|4|'o' => 'ober'|`''`|
+|0|`'m'`|0|1|`'m'`||`'enternsaijenter sentercrentertober'`|
+|1|`'me'`|1|5|`'enter'`|'enter' => 'e'|`'nsaijenter sentercrentertober'`|
+|2|`'men'`|6|1|`'n'`||`'saijenter sentercrentertober'`|
+|3|`'mens'`|7|1|`'s'`||`'aijenter sentercrentertober'`|
+|4|`'mensa'`|8|2|`'ai'`|'ai' => 'a'|`'jenter sentercrentertober'`|
+|5|`'mensaj'`|10|1|`'j'`||`'enter sentercrentertober'`|
+|6|`'mensaje'`|11|5|`'enter'`|'enter' => 'e'|`' sentercrentertober'`|
+|7|`'mensaje '`|16|1|`' '`||`'sentercrentertober'`|
+|8|`'mensaje s'`|17|1|`'s'`||`'entercrentertober'`|
+|9|`'mensaje se'`|18|5|`'enter'`|'enter' => 'e'|`'crentertober'`|
+|10|`'mensaje sec'`|23|1|`'c'`||`'rentertober'`|
+|11|`'mensaje secr'`|24|1|`'r'`||`'entertober'`|
+|12|`'mensaje secre'`|25|5|`'enter'`|'enter' => 'e'|`'tober'`|
+|13|`'mensaje secret'`|30|1|`'t'`||`'ober'`|
+|14|`'mensaje secreto'`|31|4|`'ober'`|'ober' => 'o'|`''`|
+
 
 Así el resultado de decodificar la cadena _S_ = `'menternsaijenter sentercrentertober'` es la cadena _S'_ = `'mensaje secreto'`
 
 ## Ejemplo 2: decodificar la cadena _S_ = _'ailufatrai enters lober menterjoberr'_
-Los pasos necesarios se pueden resumir en la siguiente tabla, donde: _i_ es el paso actual, _j_ la posición que se está analizando, _Cj_ el caracter en la posición _j_, _n_ la cantidad de caracteres que se deben consumir, _S'_ los caracteres que aún quedan por consumir. 
+Los pasos necesarios se pueden resumir en la siguiente tabla, donde: _n_ es el paso actual, _R_ el resultado de la decodificación,  _j_ la posición donde se consumió, _L_ la cantidad de caracteres consumidos, _S'_ los caracteres que aún quedan por consumir. 
 
-|i| R      |j|Cj|n| Regla a invertir  | S'          |
-|-|--------|-|--|-|------------------|-------------|
+|n|R|j|L|Consumido|Regla invertida|S'|
+|-|-|-|-|---------|---------------|--|
 ||`''`|||||`'ailufatrai enters lober menterjoberr'`|
-|0|`'a'`|0|`'a'`|2|'a' => 'ai'|`'lufatrai enters lober menterjoberr'`|
-|1|`'al'`|2|`'l'`|1||`'ufatrai enters lober menterjoberr'`|
-|2|`'alu'`|3|`'u'`|4|'u' => 'ufat'|`'rai enters lober menterjoberr'`|
-|3|`'alur'`|7|`'r'`|1||`'ai enters lober menterjoberr'`|
-|4|`'alura'`|8|`'a'`|2|'a' => 'ai'|`' enters lober menterjoberr'`|
-|5|`'alura '`|10|`' '`|1||`'enters lober menterjoberr'`|
-|6|`'alura e'`|11|`'e'`|5|'e' => 'enter'|`'s lober menterjoberr'`|
-|7|`'alura es'`|16|`'s'`|1||`' lober menterjoberr'`|
-|8|`'alura es '`|17|`' '`|1||`'lober menterjoberr'`|
-|9|`'alura es l'`|18|`'l'`|1||`'ober menterjoberr'`|
-|10|`'alura es lo'`|19|`'o'`|4|'o' => 'ober'|`' menterjoberr'`|
-|11|`'alura es lo '`|23|`' '`|1||`'menterjoberr'`|
-|12|`'alura es lo m'`|24|`'m'`|1||`'enterjoberr'`|
-|13|`'alura es lo me'`|25|`'e'`|5|'e' => 'enter'|`'joberr'`|
-|14|`'alura es lo mej'`|30|`'j'`|1||`'oberr'`|
-|15|`'alura es lo mejo'`|31|`'o'`|4|'o' => 'ober'|`'r'`|
-|16|`'alura es lo mejor'`|35|`'r'`|1||`''`|
+|0|`'a'`|0|2|`'ai'`|'ai' => 'a'|`'lufatrai enters lober menterjoberr'`|
+|1|`'al'`|2|1|`'l'`||`'ufatrai enters lober menterjoberr'`|
+|2|`'alu'`|3|4|`'ufat'`|'ufat' => 'u'|`'rai enters lober menterjoberr'`|
+|3|`'alur'`|7|1|`'r'`||`'ai enters lober menterjoberr'`|
+|4|`'alura'`|8|2|`'ai'`|'ai' => 'a'|`' enters lober menterjoberr'`|
+|5|`'alura '`|10|1|`' '`||`'enters lober menterjoberr'`|
+|6|`'alura e'`|11|5|`'enter'`|'enter' => 'e'|`'s lober menterjoberr'`|
+|7|`'alura es'`|16|1|`'s'`||`' lober menterjoberr'`|
+|8|`'alura es '`|17|1|`' '`||`'lober menterjoberr'`|
+|9|`'alura es l'`|18|1|`'l'`||`'ober menterjoberr'`|
+|10|`'alura es lo'`|19|4|`'ober'`|'ober' => 'o'|`' menterjoberr'`|
+|11|`'alura es lo '`|23|1|`' '`||`'menterjoberr'`|
+|12|`'alura es lo m'`|24|1|`'m'`||`'enterjoberr'`|
+|13|`'alura es lo me'`|25|5|`'enter'`|'enter' => 'e'|`'joberr'`|
+|14|`'alura es lo mej'`|30|1|`'j'`||`'oberr'`|
+|15|`'alura es lo mejo'`|31|4|`'ober'`|'ober' => 'o'|`'r'`|
+|16|`'alura es lo mejor'`|35|1|`'r'`||`''`|
 
 Así el resultado de decodificar la cadena _S_ = `'ailufatrai enters lober menterjoberr'` es la cadena _S'_ = `'alura es lo mejor'`
