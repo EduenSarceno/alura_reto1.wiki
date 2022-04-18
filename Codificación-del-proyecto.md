@@ -105,7 +105,7 @@ Por lo tanto la codificación de _S_ = `'hola a todos'` es la cadena _S'_ = `'ho
 
 Los pasos aplicados se pueden resumir en la siguiente tabla. Donde: _n_ es el paso actual, _R_ el resultado de la codificación, _C_ el caracter que se consumió, _S'_ lo que queda por consumir de la cadena
 
-|_i_|_R_|_C_|Regla aplicada|_S'_|
+|_n_|_R_|_C_|Regla aplicada|_S'_|
 |---|---|---|--------------|----|
 ||`''`|||`'programar es lo maximo'`|
 |0|`'p'`|`'p'`||`'rogramar es lo maximo'`|
@@ -155,7 +155,7 @@ Por lo tanto, un algoritmo para decodificar una cadena _S'_ es el siguiente:
 <ul>
   <li>a. Si <code>Cj</code> coincide con algún <em>CI</em> de la tabla anterior entonces:
   <ul>
-     <li>i. Para <code>Cj</code> interpretar <em>CI</em>, <em>CF</em> y <em>L</em> como en la tabla anterior</li>
+     <li>i. Interpretar <em>CI</em>, <em>CF</em> y <em>L</em> como en la tabla anterior</li>
      <li>ii. Verificar que el caracter <em>S'(j + L - 1)</em> sea igual al caracter <em>CF</em> sino devolver un error</li>
      <li>iii. Hacer que <em>R</em> sea el resultado de concatenar <em>R</em> con <em>CI</em></li>
      <li>iv. Omitir los siguientes <em>L - 1</em> caracteres 
