@@ -55,7 +55,29 @@ Donde la función _Cod(x)_ viene definida como:
 </tr>
 </table>
 
----
+
+## Implementación en Javascript
+
+```js
+function Cod(x) {
+  switch(x) {
+  case 'e': return 'enter';
+  case 'i': return 'imes';
+  case 'a': return 'ai';
+  case 'o': return 'ober';
+  case 'u': return 'ufat';
+  default : return x;
+  }
+}
+
+function codificar(s) {
+  var r = '';
+  for (const c of s) {
+      r += Cod(c);
+  }
+  return r;
+}
+```
 
 ## Ejemplo 1: codificar la cadena _S_ = 'hola a todos'
 
@@ -111,30 +133,6 @@ Los pasos aplicados se pueden resumir en la siguiente tabla. Donde: _i_ es el pa
 
 Por lo tanto la codificación de _S_ = `'programar es lo maximo'` es la cadena _S'_ = `'probergraimair enters lober maiximesmober'` 
 
-
-## Javascript
-
-```js
-function Cod(x) {
-  switch(x) {
-  case 'e': return 'enter';
-  case 'i': return 'imes';
-  case 'a': return 'ai';
-  case 'o': return 'ober';
-  case 'u': return 'ufat';
-  default : return x;
-  }
-}
-
-function codificar(s) {
-  var r = '';
-  for (const c of s) {
-      r += Cod(c);
-  }
-  return r;
-}
-```
-
 # Decodificador
 Primera observación: notemos que las reglas reemplazan únicamente vocales, y el reemplazo inicia con el mismo caracter reemplazado, por ejemplo, la regla `'o' => 'ober'` indica que `'o'` se debe reemplazar por `'ober'`, no obstante, `'ober'` inicia con `'o'` (esto es invariante en todas las reglas).
 
@@ -173,6 +171,41 @@ Por lo tanto, un algoritmo para decodificar una cadena _S'_ es el siguiente:
 <li>Devolver <em>R</em> como resultado</li>
 </ol>
 <hr />
+
+## Implementación en Javascript
+```js
+function decodificar(s) {
+  var r = '';
+  for (var j = 0; j < s.length;) {
+    switch(s[j]) {
+    case 'e': 
+      if (s[j + 4] === 'r') { r += s[j]; j += 5; }
+      else { return false; }
+      break;
+    case 'i': 
+      if (s[j + 3] === 's') { r += s[j]; j += 4; }
+      else { return false; }
+      break;
+    case 'a': 
+      if (s[j + 1] === 'i') { r += s[j]; j += 2; }
+      else { return false; }
+      break;
+    case 'o': 
+      if (s[j + 3] === 'r') { r += s[j]; j += 4; }
+      else { return false; }
+      break;
+    case 'u': 
+      if (s[j + 3] === 't') { r += s[j]; j += 4; }
+      else { return false; }
+      break;
+    default:
+      r += s[j++];
+    }
+  }
+  return r;
+}
+
+```
 
 ## Ejemplo 1: decodificar la cadena _S_ = _'menternsaijenter sentercrentertober'_
 Los pasos necesarios se pueden resumir en la siguiente tabla, donde: _i_ es el paso actual, _j_ la posición que se está analizando, _Cj_ el caracter en la posición _j_ _n_ la cantidad de caracteres que se deben consumir de _S_, S' los caracteres que aún quedan por analizar. 
@@ -223,40 +256,3 @@ Los pasos necesarios se pueden resumir en la siguiente tabla, donde: _i_ es el p
 |16|`'alura es lo mejor'`|35|`'r'`|1||`''`|
 
 Así el resultado de decodificar la cadena _S_ = `'ailufatrai enters lober menterjoberr'` es la cadena _S'_ = `'alura es lo mejor'`
-
----
-
-## Javascript
-```js
-function decodificar(s) {
-  var r = '';
-  for (var j = 0; j < s.length;) {
-    switch(s[j]) {
-    case 'e': 
-      if (s[j + 4] === 'r') { r += s[j]; j += 5; }
-      else { return false; }
-      break;
-    case 'i': 
-      if (s[j + 3] === 's') { r += s[j]; j += 4; }
-      else { return false; }
-      break;
-    case 'a': 
-      if (s[j + 1] === 'i') { r += s[j]; j += 2; }
-      else { return false; }
-      break;
-    case 'o': 
-      if (s[j + 3] === 'r') { r += s[j]; j += 4; }
-      else { return false; }
-      break;
-    case 'u': 
-      if (s[j + 3] === 't') { r += s[j]; j += 4; }
-      else { return false; }
-      break;
-    default:
-      r += s[j++];
-    }
-  }
-  return r;
-}
-
-```
