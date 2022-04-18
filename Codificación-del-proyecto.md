@@ -77,7 +77,7 @@ Los pasos aplicados se pueden resumir en la siguiente tabla. Donde: _i_ es el pa
 Por lo tanto la codificación de _S_ = `'hola mundo'` es la cadena _S'_ = `'hoberlai mufatndober'` 
 
 
-## Código
+## Javascript
 
 ```js
 function Cod(x) {
