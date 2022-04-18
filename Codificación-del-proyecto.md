@@ -54,27 +54,62 @@ Donde la función _Cod(x)_ viene definida como:
   <td>caso contrario</td>
 </tr>
 </table>
-<hr />
 
-## Ejemplo1: codificar la cadena _S_ = _'hola mundo'_
+---
 
-Los pasos aplicados se pueden resumir en la siguiente tabla. Donde: _i_ es el paso actual, _R_ el resultado de la codificación, _C_ el caracter reemplazado, _S'_ lo que queda por analizar de la cadena
+## Ejemplo 1: codificar la cadena _S_ = 'hola a todos'
 
-|_i_ | _R_                      | _C_ | Regla aplicada     |     _S'_      |
-|----|--------------------------|-----|--------------------|---------------|
-|    |`''`                      |     |                    | `'hola mundo'`|
-| 0  |`'h'`                     |`'h'`|                    | `'ola mundo'` |
-| 1  | `'hober'`                |`'o'`| `'o'` =>  `'ober'` | `'la mundo'`  |
-| 2  | `'hoberl'`               |`'l'`|                    | `'a mundo'`   |
-| 3  | `'hoberlai'`             |`'a'`| `'a'` =>  `'ai'`   | `' mundo'`    |           
-| 4  | `'hoberlai '`            |`' '`|                    | `'mundo'`     |           
-| 5  | `'hoberlai m'`           |`'m'`|                    | `'undo'`      |           
-| 6  | `'hoberlai mufat'`       |`'u'`| `'u'` =>  `'ufat'` | `'ndo'`       |           
-| 7  | `'hoberlai mufatn'`      |`'n'`|                    | `'do'`        |           
-| 8  | `'hoberlai mufatnd'`     |`'d'`|                    | `'o' `        |           
-| 9  | `'hoberlai mufatndober'` |`'o'`| `'o'` =>  `'ober'` | `'' `         |
+Los pasos aplicados se pueden resumir en la siguiente tabla. Donde: _i_ es el paso actual, _R_ el resultado de la codificación, _C_ el caracter que se está analizando, _S'_ lo que queda por analizar de la cadena
 
-Por lo tanto la codificación de _S_ = `'hola mundo'` es la cadena _S'_ = `'hoberlai mufatndober'` 
+|_i_|_R_|_C_|Regla aplicada|_S'_|
+|---|---|---|--------------|----|
+||`''`|||`'hola a todos'`|
+|0|`'h'`|`'h'`||`'ola a todos'`|
+|1|`'hober'`|`'o'`|'o' => 'ober'|`'la a todos'`|
+|2|`'hoberl'`|`'l'`||`'a a todos'`|
+|3|`'hoberlai'`|`'a'`|'a' => 'ai'|`' a todos'`|
+|4|`'hoberlai '`|`' '`||`'a todos'`|
+|5|`'hoberlai ai'`|`'a'`|'a' => 'ai'|`' todos'`|
+|6|`'hoberlai ai '`|`' '`||`'todos'`|
+|7|`'hoberlai ai t'`|`'t'`||`'odos'`|
+|8|`'hoberlai ai tober'`|`'o'`|'o' => 'ober'|`'dos'`|
+|9|`'hoberlai ai toberd'`|`'d'`||`'os'`|
+|10|`'hoberlai ai toberdober'`|`'o'`|'o' => 'ober'|`'s'`|
+|11|`'hoberlai ai toberdobers'`|`'s'`||`''`|
+
+Por lo tanto la codificación de _S_ = `'hola a todos'` es la cadena _S'_ = `'hoberlai ai toberdobers'`
+
+## Ejemplo 2: codificar la cadena _S_ = 'programar es lo maximo'
+
+Los pasos aplicados se pueden resumir en la siguiente tabla. Donde: _i_ es el paso actual, _R_ el resultado de la codificación, _C_ el caracter que se está analizando, _S'_ lo que queda por analizar de la cadena
+
+|_i_|_R_|_C_|Regla aplicada|_S'_|
+|---|---|---|--------------|----|
+||`''`|||`'programar es lo maximo'`|
+|0|`'p'`|`'p'`||`'rogramar es lo maximo'`|
+|1|`'pr'`|`'r'`||`'ogramar es lo maximo'`|
+|2|`'prober'`|`'o'`|'o' => 'ober'|`'gramar es lo maximo'`|
+|3|`'proberg'`|`'g'`||`'ramar es lo maximo'`|
+|4|`'probergr'`|`'r'`||`'amar es lo maximo'`|
+|5|`'probergrai'`|`'a'`|'a' => 'ai'|`'mar es lo maximo'`|
+|6|`'probergraim'`|`'m'`||`'ar es lo maximo'`|
+|7|`'probergraimai'`|`'a'`|'a' => 'ai'|`'r es lo maximo'`|
+|8|`'probergraimair'`|`'r'`||`' es lo maximo'`|
+|9|`'probergraimair '`|`' '`||`'es lo maximo'`|
+|10|`'probergraimair enter'`|`'e'`|'e' => 'enter'|`'s lo maximo'`|
+|11|`'probergraimair enters'`|`'s'`||`' lo maximo'`|
+|12|`'probergraimair enters '`|`' '`||`'lo maximo'`|
+|13|`'probergraimair enters l'`|`'l'`||`'o maximo'`|
+|14|`'probergraimair enters lober'`|`'o'`|'o' => 'ober'|`' maximo'`|
+|15|`'probergraimair enters lober '`|`' '`||`'maximo'`|
+|16|`'probergraimair enters lober m'`|`'m'`||`'aximo'`|
+|17|`'probergraimair enters lober mai'`|`'a'`|'a' => 'ai'|`'ximo'`|
+|18|`'probergraimair enters lober maix'`|`'x'`||`'imo'`|
+|19|`'probergraimair enters lober maiximes'`|`'i'`|'i' => 'imes'|`'mo'`|
+|20|`'probergraimair enters lober maiximesm'`|`'m'`||`'o'`|
+|21|`'probergraimair enters lober maiximesmober'`|`'o'`|'o' => 'ober'|`''`|
+
+Por lo tanto la codificación de _S_ = `'programar es lo maximo'` es la cadena _S'_ = `'probergraimair enters lober maiximesmober'` 
 
 
 ## Javascript
@@ -139,7 +174,59 @@ Por lo tanto, un algoritmo para decodificar una cadena _S'_ es el siguiente:
 </ol>
 <hr />
 
+## Ejemplo 1: decodificar la cadena _S_ = _'menternsaijenter sentercrentertober'_
+Los pasos necesarios se pueden resumir en la siguiente tabla, donde: _i_ es el paso actual, _j_ la posición que se está analizando, _Cj_ el caracter en la posición _j_ _n_ la cantidad de caracteres que se deben consumir de _S_, S' los caracteres que aún quedan por analizar. 
 
+|i| R      |j|Cj|n| Regla a invertir  | S'          |
+|-|--------|-|--|-|------------------|-------------|
+||`''`|||||`'menternsaijenter sentercrentertober'`|
+|0|`'m'`|0|`'m'`|1||`'enternsaijenter sentercrentertober'`|
+|1|`'me'`|1|`'e'`|5|'e' => 'enter'|`'nsaijenter sentercrentertober'`|
+|2|`'men'`|6|`'n'`|1||`'saijenter sentercrentertober'`|
+|3|`'mens'`|7|`'s'`|1||`'aijenter sentercrentertober'`|
+|4|`'mensa'`|8|`'a'`|2|'a' => 'ai'|`'jenter sentercrentertober'`|
+|5|`'mensaj'`|10|`'j'`|1||`'enter sentercrentertober'`|
+|6|`'mensaje'`|11|`'e'`|5|'e' => 'enter'|`' sentercrentertober'`|
+|7|`'mensaje '`|16|`' '`|1||`'sentercrentertober'`|
+|8|`'mensaje s'`|17|`'s'`|1||`'entercrentertober'`|
+|9|`'mensaje se'`|18|`'e'`|5|'e' => 'enter'|`'crentertober'`|
+|10|`'mensaje sec'`|23|`'c'`|1||`'rentertober'`|
+|11|`'mensaje secr'`|24|`'r'`|1||`'entertober'`|
+|12|`'mensaje secre'`|25|`'e'`|5|'e' => 'enter'|`'tober'`|
+|13|`'mensaje secret'`|30|`'t'`|1||`'ober'`|
+|14|`'mensaje secreto'`|31|`'o'`|4|'o' => 'ober'|`''`|
+
+Así el resultado de decodificar la cadena _S_ = `'menternsaijenter sentercrentertober'` es la cadena _S'_ = `'mensaje secreto'`
+
+## Ejemplo 2: decodificar la cadena _S_ = _'ailufatrai enters lober menterjoberr'_
+Los pasos necesarios se pueden resumir en la siguiente tabla, donde: _i_ es el paso actual, _j_ la posición que se está analizando, _Cj_ el caracter en la posición _j_ _n_ la cantidad de caracteres que se deben consumir de _S_, S' los caracteres que aún quedan por analizar. 
+
+|i| R      |j|Cj|n| Regla a invertir  | S'          |
+|-|--------|-|--|-|------------------|-------------|
+||`''`|||||`'ailufatrai enters lober menterjoberr'`|
+|0|`'a'`|0|`'a'`|2|'a' => 'ai'|`'lufatrai enters lober menterjoberr'`|
+|1|`'al'`|2|`'l'`|1||`'ufatrai enters lober menterjoberr'`|
+|2|`'alu'`|3|`'u'`|4|'u' => 'ufat'|`'rai enters lober menterjoberr'`|
+|3|`'alur'`|7|`'r'`|1||`'ai enters lober menterjoberr'`|
+|4|`'alura'`|8|`'a'`|2|'a' => 'ai'|`' enters lober menterjoberr'`|
+|5|`'alura '`|10|`' '`|1||`'enters lober menterjoberr'`|
+|6|`'alura e'`|11|`'e'`|5|'e' => 'enter'|`'s lober menterjoberr'`|
+|7|`'alura es'`|16|`'s'`|1||`' lober menterjoberr'`|
+|8|`'alura es '`|17|`' '`|1||`'lober menterjoberr'`|
+|9|`'alura es l'`|18|`'l'`|1||`'ober menterjoberr'`|
+|10|`'alura es lo'`|19|`'o'`|4|'o' => 'ober'|`' menterjoberr'`|
+|11|`'alura es lo '`|23|`' '`|1||`'menterjoberr'`|
+|12|`'alura es lo m'`|24|`'m'`|1||`'enterjoberr'`|
+|13|`'alura es lo me'`|25|`'e'`|5|'e' => 'enter'|`'joberr'`|
+|14|`'alura es lo mej'`|30|`'j'`|1||`'oberr'`|
+|15|`'alura es lo mejo'`|31|`'o'`|4|'o' => 'ober'|`'r'`|
+|16|`'alura es lo mejor'`|35|`'r'`|1||`''`|
+
+Así el resultado de decodificar la cadena _S_ = `'ailufatrai enters lober menterjoberr'` es la cadena _S'_ = `'alura es lo mejor'`
+
+---
+
+## Javascript
 ```js
 function decodificar(s) {
   var r = '';
