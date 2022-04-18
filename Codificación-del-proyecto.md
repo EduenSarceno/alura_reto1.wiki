@@ -208,7 +208,7 @@ function decodificar(s) {
 ```
 
 ## Ejemplo 1: decodificar la cadena _S_ = _'menternsaijenter sentercrentertober'_
-Los pasos necesarios se pueden resumir en la siguiente tabla, donde: _i_ es el paso actual, _j_ la posición que se está analizando, _Cj_ el caracter en la posición _j_ _n_ la cantidad de caracteres que se deben consumir de _S_, S' los caracteres que aún quedan por analizar. 
+Los pasos necesarios se pueden resumir en la siguiente tabla, donde: _i_ es el paso actual, _j_ la posición que se está analizando, _Cj_ el caracter en la posición _j_, _n_ la cantidad de caracteres que se deben consumir de _S_, S' los caracteres que aún quedan por analizar. 
 
 |i| R      |j|Cj|n| Regla a invertir  | S'          |
 |-|--------|-|--|-|------------------|-------------|
@@ -232,7 +232,7 @@ Los pasos necesarios se pueden resumir en la siguiente tabla, donde: _i_ es el p
 Así el resultado de decodificar la cadena _S_ = `'menternsaijenter sentercrentertober'` es la cadena _S'_ = `'mensaje secreto'`
 
 ## Ejemplo 2: decodificar la cadena _S_ = _'ailufatrai enters lober menterjoberr'_
-Los pasos necesarios se pueden resumir en la siguiente tabla, donde: _i_ es el paso actual, _j_ la posición que se está analizando, _Cj_ el caracter en la posición _j_ _n_ la cantidad de caracteres que se deben consumir de _S_, S' los caracteres que aún quedan por analizar. 
+Los pasos necesarios se pueden resumir en la siguiente tabla, donde: _i_ es el paso actual, _j_ la posición que se está analizando, _Cj_ el caracter en la posición _j_, _n_ la cantidad de caracteres que se deben consumir de _S_, S' los caracteres que aún quedan por analizar. 
 
 |i| R      |j|Cj|n| Regla a invertir  | S'          |
 |-|--------|-|--|-|------------------|-------------|
