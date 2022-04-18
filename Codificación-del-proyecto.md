@@ -155,10 +155,10 @@ Por lo tanto, un algoritmo para decodificar una cadena _S'_ es el siguiente:
 <ul>
   <li>a. Si <code>Cj</code> coincide con algún <em>CI</em> de la tabla anterior entonces:
   <ul>
-     <li>i. Para <em>Cj</em> interpretar <em>CI</em>, <em>CF</em> y <em>L</em> como en la tabla anterior</li>
+     <li>i. Para <code>Cj</code> interpretar <em>CI</em>, <em>CF</em> y <em>L</em> como en la tabla anterior</li>
      <li>ii. Verificar que el caracter <em>S'(j + L - 1)</em> sea igual al caracter <em>CF</em> sino devolver un error</li>
      <li>iii. Hacer que <em>R</em> sea el resultado de concatenar <em>R</em> con <em>CI</em></li>
-     <li>iv. Saltarse <em>L</em> caracteres de <em>S'</em></li>      
+     <li>iv. Omitir los siguientes <em>L - 1</em> caracteres 
   </ul>
   </li>
   <li> b. Sino:
@@ -176,30 +176,30 @@ Por lo tanto, un algoritmo para decodificar una cadena _S'_ es el siguiente:
 ```js
 function decodificar(s) {
   var r = '';
-  for (var j = 0; j < s.length;) {
+  for (var j = 0; j < s.length;j++) {
     switch(s[j]) {
     case 'e': 
-      if (s[j + 4] === 'r') { r += s[j]; j += 5; }
+      if (s[j + 4] === 'r') { r += 'e'; j += 4; }
       else { return false; }
       break;
     case 'i': 
-      if (s[j + 3] === 's') { r += s[j]; j += 4; }
+      if (s[j + 3] === 's') { r += 'i'; j += 3; }
       else { return false; }
       break;
     case 'a': 
-      if (s[j + 1] === 'i') { r += s[j]; j += 2; }
+      if (s[j + 1] === 'i') { r += 'a'; j += 1; }
       else { return false; }
       break;
     case 'o': 
-      if (s[j + 3] === 'r') { r += s[j]; j += 4; }
+      if (s[j + 3] === 'r') { r += 'o'; j += 3; }
       else { return false; }
       break;
     case 'u': 
-      if (s[j + 3] === 't') { r += s[j]; j += 4; }
+      if (s[j + 3] === 't') { r += 'u'; j += 3; }
       else { return false; }
       break;
     default:
-      r += s[j++];
+      r += s[j];
     }
   }
   return r;
