@@ -1,5 +1,5 @@
 # Validación
-En un apartado se solicita al estudiante que valide que el usuario ingrese únicamente letras minúsculas y sin tildes. Normalmente, esto se haría utilizando alguna expresión regular como `const permitido = /[a-z ]/`. La expresion regular anterior acepta únicamente letras minúsculas y el espacio. Por ende, para validar la entrada, bastaría validar carácter por carácter y ver si alguno es inválido.
+En un apartado se solicita al estudiante que valide que el usuario ingrese únicamente letras minúsculas y sin tildes. Normalmente, esto se haría utilizando alguna expresión regular como `/[a-z ]/`. La expresion regular anterior acepta únicamente letras minúsculas y el espacio. Por ende, para validar la entrada, bastaría validar carácter por carácter y ver si alguno es inválido.
 
 ```js
 function validarEntrada(cadena) {
@@ -13,7 +13,7 @@ function validarEntrada(cadena) {
 }
 ```
 
-O bien, en lugar de ver si un caracter es válido, es mejor buscar los carácteres inválidos `const noPermitido = /[^a-z ]/;` nótese el carácter _^_ el cuál niega, así la expresion `[^a-z ]` significa "todo caracter distinto a las letras minusculas y el espacio". Entonces el código se simplifica a
+O bien, en lugar de ver si un caracter es válido, es mejor buscar los carácteres inválidos `/[^a-z ]/` nótese el carácter _^_ el cuál niega, así la expresion `[^a-z ]` significa "todo caracter distinto a las letras minusculas y el espacio". Entonces el código se simplifica a
 
 ```js
 function validarEntrada(cadena) {
@@ -86,13 +86,12 @@ function esValido(c) {
 
 function validarEntrada(cadena) {
   var valido = true;
-  for (var caracter of cadena) {
+  for (var i = 0; i < cadena.length; i++) {
     if (!esValido(caracter)) {
-      valido = false;
       break;
     }
   }
-  return valido;
+  return i == cadena.length
 }
 
 ```
@@ -110,19 +109,19 @@ Puedes ver un ejemplo de aplicación aquí
 <script>
 function esValido(c) {
   c = c.charCodeAt(0);
-  return (c >= 97 && c <= 122) || (c == 32);
+  return (c >= 97 && c <= 122) || (c == 32); // [a-z ]
 }
 
 function validarEntrada(cadena) {
   var valido = true;
-  for (var caracter of cadena) {
+  for (var i = 0; i < cadena.length; i++) {
     if (!esValido(caracter)) {
-      valido = false;
       break;
     }
   }
-  return valido;
+  return i == cadena.length
 }
+
 
 function validarTextarea(elem) {
   var txt = elem.value;
