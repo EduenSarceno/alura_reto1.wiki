@@ -9,7 +9,7 @@ function validarEntrada(cadena) {
       break;
     }
   }
-  return i == cadena.length
+  return i == cadena.length;
 }
 ```
 
@@ -91,7 +91,7 @@ function validarEntrada(cadena) {
       break;
     }
   }
-  return i == cadena.length
+  return i == cadena.length;
 }
 
 ```
@@ -119,7 +119,7 @@ function validarEntrada(cadena) {
       break;
     }
   }
-  return i == cadena.length
+  return i == cadena.length;
 }
 
 
