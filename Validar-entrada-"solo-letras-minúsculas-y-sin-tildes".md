@@ -3,15 +3,13 @@ En un apartado se solicita al estudiante que valide que el usuario ingrese únic
 
 ```js
 function validarEntrada(cadena) {
-  const permitido = /[a-z ]/;
-  var valido = true;
-  for (const caracter of cadena) {
-    if (!permitido.test(caracter)) {
-      valido = false;
+  const permitido = /[a-z ]/y;
+  for (var i = 0; i < cadena.length; i++) {
+    if (!permitido.test(cadena)) {
       break;
     }
   }
-  return valido;
+  return i == cadena.length
 }
 ```
 
