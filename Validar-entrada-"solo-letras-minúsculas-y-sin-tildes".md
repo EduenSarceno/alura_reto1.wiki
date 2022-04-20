@@ -85,7 +85,6 @@ function esValido(c) {
 }
 
 function validarEntrada(cadena) {
-  var valido = true;
   for (var i = 0; i < cadena.length; i++) {
     if (!esValido(cadena[i])) {
       break;
@@ -113,7 +112,6 @@ function esValido(c) {
 }
 
 function validarEntrada(cadena) {
-  var valido = true;
   for (var i = 0; i < cadena.length; i++) {
     if (!esValido(cadena[i])) {
       break;
