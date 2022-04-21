@@ -15,18 +15,18 @@ Si solo te interesa implementar el codificador y decodificar de manera "simple" 
 ```js
 function codificar(s) {
   return s
-    .replace('a', 'ai')
     .replace('e', 'enter')
     .replace('i', 'imes')
+    .replace('a', 'ai')
     .replace('o', 'ober')
     .replace('u', 'ufat');
 }
 
 function decodificar(s) {
   return s
-    .replace('ai', 'a')
     .replace('enter', 'e')
     .replace('imes', 'i')
+    .replace('ai', 'a')
     .replace('ober', 'o')
     .replace('ufat', 'u');
 }
