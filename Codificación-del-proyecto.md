@@ -9,6 +9,38 @@ El conjunto de reglas para esta codificación son:
   -  `'o'` => `'ober'`
   -  `'u'` => `'ufat'`
 
+# Leeme antes de empezar
+Si solo te interesa implementar el codificador y decodificar de manera "simple" puedes usar el siguiente código. 
+
+```js
+function codificar(s) 
+{
+  return s
+    .replace('a', 'ai')
+    .replace('e', 'enter')
+    .replace('i', 'imes')
+    .replace('o', 'ober')
+    .replace('u', 'ufat');
+}
+
+function decodificar(s) {
+  return s
+    .replace('ai', 'a')
+    .replace('enter', 'e')
+    .replace('imes', 'i')
+    .replace('ober', 'o')
+    .replace('ufat', 'u');
+}
+```
+Observaciones: 
+  - El código es al menos 5 veces más lento que el equivalente expuesto más adelante.
+  - Este algoritmo solo aplica para esta codificación particular, donde no hay reglas que tengan subcadenas en conflictos
+  - La función `replace()` realmente no reemplaza texto, sino, crea una nueva cadena. 
+  - La función `replace()` debe copiar todos los caracteres a la nueva cadena (exceptuando la subcadena a reemplazar)
+  - La función `replace()` hace toda la parte pesada por nosotros, por ende no se aprende nada sobre algoritmia, ni presenta un reto.
+
+Si solo quieres hacer el entregable, puedes usar el código de arriba, y dejar de leer este documento, ahora si quieres aprender algoritmia, puedes proseguir con la lectura.
+
 # Codificador
 Primera observación: todas las reglas de la codificación tienen una longitud igual a 1, es decir <code>MAX(|R<small>i</small>|) = 1</code>, por lo tanto, nuestro codificador necesita analizar a lo sumo un caracter para saber qué regla debe aplicar.
 
