@@ -13,8 +13,7 @@ El conjunto de reglas para esta codificación son:
 Si solo te interesa implementar el codificador y decodificar de manera "simple" puedes usar el siguiente código. 
 
 ```js
-function codificar(s) 
-{
+function codificar(s) {
   return s
     .replace('a', 'ai')
     .replace('e', 'enter')
