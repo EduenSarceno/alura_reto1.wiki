@@ -34,6 +34,7 @@ function decodificar(s) {
 Observaciones: 
   - El código es al menos 5 veces más lento que el equivalente expuesto más adelante.
   - Este algoritmo solo aplica para esta codificación particular, donde no hay reglas que tengan subcadenas en conflictos
+  - El orden en que se aplican las reglas es importante
   - La función `replace()` realmente no reemplaza texto, sino, crea una nueva cadena. 
   - La función `replace()` debe copiar todos los caracteres a la nueva cadena (exceptuando la subcadena a reemplazar)
   - La función `replace()` hace toda la parte pesada por nosotros, por ende no se aprende nada sobre algoritmia, ni presenta un reto.
